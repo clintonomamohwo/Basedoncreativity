@@ -15,6 +15,7 @@ import { retryWithBackoff } from '../../lib/retry';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { NotFoundPage } from './NotFoundPage';
 import { SEO } from './SEO';
+import { ModernCosmosGallery } from './ModernCosmosGallery';
 
 interface DetailImage {
   src: string;
@@ -443,6 +444,10 @@ function ProjectDetail({ project }: { project: WorkDetail }) {
           <div className="mt-12 md:mt-16">
             <ProjectMetadata project={project} />
           </div>
+
+          {(project.id === 'modern-cosmos' || project.client?.trim().toLowerCase() === 'modern cosmos') && (
+            <ModernCosmosGallery />
+          )}
 
           <ProjectGallery project={project} />
 
