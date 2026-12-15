@@ -938,7 +938,15 @@ for (const route of routes) {
 
 rmSync(join(distRoot, '.vite'), { recursive: true, force: true });
 
-const indexableRoutes = routes.filter((route) => !route.robots?.includes('noindex'));
+// Published articles can occasionally resolve to the same URL; keep sitemap entries unique.
+const sitemapUrls = new Set();
+const indexableRoutes = routes.filter((route) => {
+  if (route.robots?.includes('noindex')) return false;
+  const url = absoluteUrl(route.path);
+  if (sitemapUrls.has(url)) return false;
+  sitemapUrls.add(url);
+  return true;
+});
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexableRoutes
   .map((route) => `  <url><loc>${escapeXml(absoluteUrl(route.path))}</loc></url>`)
   .join('\n')}\n</urlset>\n`;
